@@ -11,3 +11,4 @@ tapered-spikes.json | 마름모 파형
 upward-columns.json | 위로 뻗는 막대
 dense-thin-wave.json | 촘촘한 가는 막대
 dot-meter.json | 점 미터
+pencil-sketch.json | 연필 빗금

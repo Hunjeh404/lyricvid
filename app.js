@@ -275,6 +275,20 @@ function liveShape(m, t, dw, dh) {      // 프리셋 모양을 그 순간의 소
     g.lineWidth = m.sw; g.lineJoin = 'round'; g.lineCap = m.smooth ? 'round' : 'butt'; g.beginPath(); g.moveTo(...P[0]);
     for (let i = 0; i < n - 1; i++) { if (!m.smooth) { g.lineTo(...P[i + 1]); continue; } const a = at(i - 1), b = P[i], c2 = P[i + 1], d = at(i + 2); g.bezierCurveTo(b[0] + (c2[0] - a[0]) / 6, b[1] + (c2[1] - a[1]) / 6, c2[0] - (d[0] - b[0]) / 6, c2[1] - (d[1] - b[1]) / 6, c2[0], c2[1]); }
     g.stroke();
+  } else if (m.type === 'hatch') {
+    // base는 기준선, [x, h, w, slant, dy]는 시작 x, 높이, 가로 폭, 높이당 오른쪽 이동, 기준선 오프셋.
+    g.beginPath();
+    I.forEach(([x, h, w, slant, dy], i) => {
+      const y = m.base + dy, hh = h * mul(i), dx = hh * slant;
+      g.moveTo(x, y);
+      g.lineTo(x + dx * .19 - w * .48, y - hh * .19);
+      g.lineTo(x + dx * .74 - w * .30, y - hh * .74);
+      g.lineTo(x + dx, y - hh);
+      g.lineTo(x + dx * .82 + w * .22, y - hh * .82);
+      g.lineTo(x + dx * .28 + w * .52, y - hh * .28);
+      g.closePath();
+    });
+    g.fill();
   } else if (m.type === 'meter') I.forEach((cx, i) => { const lit = .9 + lv(i) * (m.rows - .9); for (let j = 0; j < m.rows; j++) { g.globalAlpha = .2 + .8 * clamp(lit - j, 0, 1); g.beginPath(); g.arc(cx, m.base - j * m.pitch, m.r, 0, 7); g.fill(); } });
   return c;
 }
