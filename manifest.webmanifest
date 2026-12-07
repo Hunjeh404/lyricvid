@@ -1,6 +1,6 @@
 {
-  "name": "가사 영상 만들기",
-  "short_name": "가사영상",
+  "name": "Lyric Vid",
+  "short_name": "Lyric Vid",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
